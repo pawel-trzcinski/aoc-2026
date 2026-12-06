@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/aoc-2026-tests/aoc-2026-tests.csproj" Id="9c0bc46c-5de5-4e72-92d8-e721b89d3a19" />
+  <Project Path="src/aoc-2026/aoc-2026.csproj" />
+</Solution>
