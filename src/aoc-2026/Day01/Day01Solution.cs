@@ -1,9 +1,4 @@
 ﻿using Newtonsoft.Json;
-using System;
-using System.Collections.Generic;
-using System.Data;
-using System.Text;
-using System.Text.Json.Serialization;
 
 namespace aoc_2026.Day01
 {
@@ -36,7 +31,7 @@ namespace aoc_2026.Day01
 
                     int value = int.Parse(line.Trim());
 
-                    if (!statsDic.TryGetValue(value, out StatEntry statEntry))
+                    if (!statsDic.TryGetValue(value, out StatEntry? statEntry))
                     {
                         statEntry = new StatEntry() { Value = value };
 
@@ -49,6 +44,7 @@ namespace aoc_2026.Day01
             }
 
             // run 3 times through list to find 3 most common values and 3 least common values
+            // linked list is chosen so that we can remove two found elements; this way  (given long input), we can scan entire list just 3 times
             const int mostCommonCount = 3;
             int threeMostCommonProduct = 1;
             int threeLeastCommonProduct = 1;

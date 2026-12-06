@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using System.Linq;
-
-namespace aoc_2026.Day01
+﻿namespace aoc_2026.Day01
 {
     public static class PuzzleInput
     {

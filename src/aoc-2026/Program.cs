@@ -1,13 +1,15 @@
 ﻿
 using aoc_2026;
 using aoc_2026.Day01;
+using aoc_2026.Day02;
 
 try
 {
 
     List<IDaySolution> solutions =
         [
-        new Day01Solution()
+        new Day01Solution(),
+        new Day02Solution()
         ];
 
     foreach (IDaySolution solution in solutions)
