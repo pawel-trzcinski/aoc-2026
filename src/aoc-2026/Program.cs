@@ -4,6 +4,7 @@ using aoc_2026.Day01;
 using aoc_2026.Day02;
 using aoc_2026.Day03;
 using aoc_2026.Day04;
+using aoc_2026.Day05;
 
 try
 {
@@ -13,7 +14,8 @@ try
         new Day01Solution(),
         new Day02Solution(),
         new Day03Solution(),
-        new Day04Solution()
+        new Day04Solution(),
+        new Day05Solution()
         ];
 
     foreach (IDaySolution solution in solutions)
@@ -22,7 +24,7 @@ try
         solution.Solve();
     }
 }
-catch(Exception ex)
+catch (Exception ex)
 {
     Console.WriteLine(ex);
 }

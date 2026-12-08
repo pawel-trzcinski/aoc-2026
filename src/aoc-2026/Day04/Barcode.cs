@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.Text;
-
-namespace aoc_2026.Day04
+﻿namespace aoc_2026.Day04
 {
     public class Barcode
     {
