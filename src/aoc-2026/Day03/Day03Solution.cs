@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace aoc_2026.Day03
+﻿namespace aoc_2026.Day03
 {
     public class Day03Solution : IDaySolution
     {

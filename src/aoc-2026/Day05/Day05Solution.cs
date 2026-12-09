@@ -1,10 +1,4 @@
 ﻿using aoc_2026.Day05.Buttons;
-using System;
-using System.Buffers;
-using System.Collections.Concurrent;
-using System.Collections.Generic;
-using System.Diagnostics;
-using System.Text;
 
 namespace aoc_2026.Day05
 {
