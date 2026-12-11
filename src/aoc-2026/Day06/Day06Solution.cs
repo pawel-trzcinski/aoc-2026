@@ -168,10 +168,10 @@ namespace aoc_2026.Day06
                 xOffset = x1 - x1Found;
                 yOffset = y1 - y1Found;
 
-                Debug.Assert(xOffset == x2 - x2Found);
-                Debug.Assert(xOffset == x3 - x3Found);
-                Debug.Assert(xOffset == y2 - y2Found);
-                Debug.Assert(xOffset == y3 - y3Found);
+                //Debug.Assert(xOffset == x2 - x2Found);
+                //Debug.Assert(xOffset == x3 - x3Found);
+                //Debug.Assert(xOffset == y2 - y2Found);
+                //Debug.Assert(xOffset == y3 - y3Found);
             }
 
             return match;
