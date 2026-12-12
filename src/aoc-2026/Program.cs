@@ -7,6 +7,7 @@ using aoc_2026.Day04;
 using aoc_2026.Day05;
 using aoc_2026.Day06;
 using aoc_2026.Day07;
+using aoc_2026.Day08;
 
 try
 {
@@ -19,7 +20,8 @@ try
         new Day04Solution(),
         new Day05Solution(),
         new Day06Solution(),
-        new Day07Solution()
+        new Day07Solution(),
+        new Day08Solution()
         ];
 
     foreach (IDaySolution solution in solutions)

@@ -3,7 +3,7 @@
 namespace aoc_2026_tests.Day07
 {
     [TestFixture]
-    public class Day06SolutionTests
+    public class Day07SolutionTests
     {
         [TestCase(@"
 A is at 10606,13707
