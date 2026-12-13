@@ -1,8 +1,4 @@
-﻿using aoc_2026.Day06;
-using System;
-using System.Collections.Generic;
-using System.Text;
-using System.Text.RegularExpressions;
+﻿using System.Text.RegularExpressions;
 
 namespace aoc_2026.Day07.Instructions
 {

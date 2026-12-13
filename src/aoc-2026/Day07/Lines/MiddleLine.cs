@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace aoc_2026.Day07.Lines
+﻿namespace aoc_2026.Day07.Lines
 {
     internal class MiddleLine
     {

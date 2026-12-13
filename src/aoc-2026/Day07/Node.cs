@@ -1,7 +1,4 @@
 ﻿using aoc_2026.Day07.Instructions;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace aoc_2026.Day07
 {
