@@ -54,4 +54,4 @@ Password length: 9
             return result;
         }
     }
-};
+}
