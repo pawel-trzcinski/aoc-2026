@@ -1,6 +1,4 @@
-﻿using SkiaSharp;
-using System.Reflection.Metadata.Ecma335;
-using System.Runtime.CompilerServices;
+﻿using System.Diagnostics;
 using System.Text;
 
 namespace aoc_2026.Day09
@@ -316,6 +314,7 @@ namespace aoc_2026.Day09
             int iteration = 0;
             int fieldsRemaining = CountUnsolvedFields(matrix);
             int previousRemaining = -1;
+            bool lateStageAlgorithm = false;
             while (fieldsRemaining > 0 && fieldsRemaining != previousRemaining && solvedFields > 0)
             {
                 previousRemaining = fieldsRemaining;
@@ -325,16 +324,27 @@ namespace aoc_2026.Day09
                 solvedFields += ReduceMatrix(matrix, reductionMatrix);
 
                 bool print = false;
-                if (print) 
-                { 
+                if (print)
+                {
                     Console.WriteLine(PrintMatrix(matrix, false));
                     Console.WriteLine();
                 }
 
-                Console.WriteLine($"Iteration {iteration}; solved: {solvedFields}; remaining: {fieldsRemaining}");
-
-                ++iteration;
                 fieldsRemaining = CountUnsolvedFields(matrix);
+
+                if (!lateStageAlgorithm && fieldsRemaining == previousRemaining)
+                {
+                    lateStageAlgorithm = true;
+                }
+
+                if (lateStageAlgorithm)
+                {
+                    solvedFields += SolveTracingCycles(matrix);
+                    fieldsRemaining = CountUnsolvedFields(matrix);
+                }
+
+                Console.WriteLine($"Iteration {iteration} (latestage: {lateStageAlgorithm}); solved: {solvedFields}; remaining: {fieldsRemaining}");
+                ++iteration;
             }
 
             Console.WriteLine("Reduced matrix");
@@ -347,7 +357,422 @@ namespace aoc_2026.Day09
             Console.WriteLine(PrintMatrix(matrix, false));
             Console.WriteLine();
 
-            Console.WriteLine($"all fields solved: {CountUnsolvedFields(matrix)}");
+            Console.WriteLine($"usolved fiels: {CountUnsolvedFields(matrix)}");
+        }
+
+        private static int SolveTracingCycles(char[][] matrix)
+        {
+            int width = matrix.Length;
+
+            int height = matrix[0].Length;
+            int solvedCyclesCount = 0;
+            for (int x = 1; x < width-1; ++x)
+            {
+                for (int y = 1; y < height - 1; ++y)
+                {
+                    if (x == 32 && y == 40)
+                    {
+                        Debug.WriteLine($"x: {x}, y: {y}");
+                        var sb = new StringBuilder();
+                        for (int i = -1; i <= 2; ++i)
+                        {
+                            for (int j = -1; j <= 2; ++j)
+                            {
+                                sb.Append(x + j == 121 && y + i == 28 ? 'X' : matrix[x + j][y + i]);
+                            }
+                            sb.AppendLine();
+                        }
+                        Debug.WriteLine(sb.ToString());
+                    }
+
+                    if (IsHorizontalMeetingPoint(x, y, matrix))
+                    {
+                        if(CheckAndSolveTracingCycle(x, y, x + 1, y, matrix, true))
+                        {
+                            ++solvedCyclesCount;
+                        }
+                    }
+                    
+                    if (IsVerticalMeetingPoint(x, y, matrix))
+                    {
+                        if (CheckAndSolveTracingCycle(x, y, x, y + 1, matrix, false))
+                        {
+                            ++solvedCyclesCount;
+                        }
+                    }
+                }
+            }
+
+            return solvedCyclesCount;
+        }
+
+        private static bool CheckAndSolveTracingCycle(int xStart, int yStart, int xEnd, int yEnd, char[][] matrix, bool horizontalConnection)
+        {
+            // we know that start and end have '.'
+            // we know that start end end have exactly 1 connection
+            int xCurrent = xStart;
+            int yCurrent = yStart;
+            // at start, we assume come from right, so that we don't check it at start
+            Direction prevDirection = horizontalConnection ? Direction.Right : Direction.Bottom;
+            int xPrevious = xEnd;
+            int yPrevious = yEnd;
+            bool connectorFound;
+
+            do
+            {
+                connectorFound = false;
+                if (prevDirection != Direction.Top && connectingTopChars.Contains(matrix[xCurrent][yCurrent - 1]))
+                {
+                    // go up
+                    prevDirection = Direction.Bottom;
+                    --yCurrent;
+                    connectorFound = true;
+                }
+                else if (prevDirection != Direction.Right && connectingRightChars.Contains(matrix[xCurrent + 1][yCurrent]))
+                {
+                    // go right
+                    prevDirection = Direction.Left;
+                    ++xCurrent;
+                    connectorFound = true;
+                }
+                else if (prevDirection != Direction.Bottom && connectingBottomChars.Contains(matrix[xCurrent][yCurrent + 1]))
+                {
+                    // go down
+                    prevDirection = Direction.Top;
+                    ++yCurrent;
+                    connectorFound = true;
+                }
+                else if (prevDirection != Direction.Left && connectingLeftChars.Contains(matrix[xCurrent - 1][yCurrent]))
+                {
+                    // go left
+                    prevDirection = Direction.Right;
+                    --xCurrent;
+                    connectorFound = true;
+                }
+
+                // if no connector in next field, then let's check if it's a '.' and if we can solve the cycle
+                if (!connectorFound)
+                {
+                    //'┌', '└', '┐', '┘', '-', '|'
+                    if (prevDirection == Direction.Right)
+                    {
+                        if(matrix[xCurrent][yCurrent] == '└')
+                        {
+                            --yCurrent;
+                        }
+                        else if (matrix[xCurrent][yCurrent] == '-')
+                        {
+                            --xCurrent;
+                        }
+                        else if(matrix[xCurrent][yCurrent] == '┌')
+                        {
+                            ++yCurrent;
+                        }
+                    }
+                    else if (prevDirection == Direction.Bottom)
+                    {
+                        if (matrix[xCurrent][yCurrent] == '┐')
+                        {
+                            --xCurrent;
+                        }
+                        else if (matrix[xCurrent][yCurrent] == '|')
+                        {
+                            --yCurrent;
+                        }
+                        else if (matrix[xCurrent][yCurrent] == '┌')
+                        {
+                            ++xCurrent;
+                        }
+                    }
+                    else if (prevDirection == Direction.Left)
+                    {
+                        if (matrix[xCurrent][yCurrent] == '┐')
+                        {
+                            ++yCurrent;
+                        }
+                        else if (matrix[xCurrent][yCurrent] == '-')
+                        {
+                            ++xCurrent;
+                        }
+                        else if (matrix[xCurrent][yCurrent] == '┘')
+                        {
+                            --yCurrent;
+                        }
+                    }
+                    else if (prevDirection == Direction.Top)
+                    {
+                        if (matrix[xCurrent][yCurrent] == '┘')
+                        {
+                            --xCurrent;
+                        }
+                        else if (matrix[xCurrent][yCurrent] == '|')
+                        {
+                            ++yCurrent;
+                        }
+                        else if (matrix[xCurrent][yCurrent] == '└')
+                        {
+                            ++xCurrent;
+                        }
+                    }
+
+                    if (matrix[xCurrent][yCurrent] == '.' && xCurrent == xEnd && yCurrent == yEnd)
+                    {
+                        Debug.WriteLine($"x: {xStart}, y: {yStart}, horizontal: {horizontalConnection}");
+                        var sb = new StringBuilder();
+                        for (int i = -1; i <= 2; ++i)
+                        {
+                            for (int j = -1; j <= 2; ++j)
+                            {
+                                sb.Append(matrix[xStart + j][yStart + i]);
+                            }
+                            sb.AppendLine();
+                        }
+                        Debug.WriteLine(sb.ToString());
+
+                        // found cycle; try to drop it
+                        return horizontalConnection
+                            ? TrySolveHorizontalConnection(xStart, yStart, xEnd, yEnd, matrix)
+                            : TrySolveVerticalConnection(xStart, yStart, xEnd, yEnd, matrix);
+                    }
+                }
+            } while (connectorFound);
+
+            return false;
+        }
+
+        private static bool TrySolveHorizontalConnection(int xStart, int yStart, int xEnd, int yEnd, char[][] matrix)
+        {
+            // left one
+
+            // all chars not connecting right
+            var possibleChars = connectors.Where(x => !connectingLeftChars.Contains(x));
+
+            // if upper not connecting - remove
+            if (matrix[xStart][yStart - 1] != '.' && !connectingTopChars.Contains(matrix[xStart][yStart - 1]))
+            {
+                possibleChars = possibleChars.Where(x => !connectingBottomChars.Contains(x));
+            }
+
+            // if left not connecting - remove
+            if (matrix[xStart - 1][yStart] != '.' && !connectingLeftChars.Contains(matrix[xStart-1][yStart]))
+            {
+                possibleChars = possibleChars.Where(x => !connectingRightChars.Contains(x));
+            }
+
+            // if bottom not connecting - remove
+            if (matrix[xStart][yStart + 1] != '.' && !connectingBottomChars.Contains(matrix[xStart][yStart + 1]))
+            {
+                possibleChars = possibleChars.Where(x => !connectingTopChars.Contains(x));
+            }
+
+            if(possibleChars.Count() != 1)
+            {
+                return false;
+            }
+
+            matrix[xStart][yStart] = possibleChars.Single();
+
+            // right one
+
+            // all chars not connecting left
+            possibleChars = connectors.Where(x => !connectingRightChars.Contains(x));
+
+            // if upper not connecting - remove
+            if (matrix[xEnd][yEnd - 1] != '.' && !connectingTopChars.Contains(matrix[xEnd][yEnd - 1]))
+            {
+                possibleChars = possibleChars.Where(x => !connectingBottomChars.Contains(x));
+            }
+
+            // if right not connecting - remove
+            if (matrix[xEnd + 1][yEnd] != '.' && !connectingRightChars.Contains(matrix[xEnd + 1][yEnd]))
+            {
+                possibleChars = possibleChars.Where(x => !connectingLeftChars.Contains(x));
+            }
+
+            // if bottom not connecting - remove
+            if (matrix[xEnd][yEnd + 1] != '.' && !connectingBottomChars.Contains(matrix[xEnd][yEnd + 1]))
+            {
+                possibleChars = possibleChars.Where(x => !connectingTopChars.Contains(x));
+            }
+
+            if (possibleChars.Count() != 1)
+            {
+                return false;
+            }
+
+            matrix[xEnd][yEnd] = possibleChars.Single();
+
+            return true;
+        }
+
+        private static bool TrySolveVerticalConnection(int xStart, int yStart, int xEnd, int yEnd, char[][] matrix)
+        {
+            if(matrix[xStart][yStart] == '.' && matrix[xStart][yStart + 1] == '.' && matrix[xStart + 1][yStart] == '.' && matrix[xStart + 1][yStart + 1] == '.')
+
+            if(xStart == 119 && yStart == 28)
+            {
+                Console.WriteLine("asrgags");
+            }
+
+            // top one
+
+            // all chars not connecting botton
+            var possibleChars = connectors.Where(x => !connectingTopChars.Contains(x));
+
+            // if left not connecting - remove
+            if (matrix[xStart - 1][yStart] != '.' && !connectingLeftChars.Contains(matrix[xStart - 1][yStart]))
+            {
+                possibleChars = possibleChars.Where(x => !connectingRightChars.Contains(x));
+            }
+
+            // if top not connecting - remove
+            if (matrix[xStart][yStart - 1] != '.' && !connectingTopChars.Contains(matrix[xStart][yStart - 1]))
+            {
+                possibleChars = possibleChars.Where(x => !connectingBottomChars.Contains(x));
+            }
+
+            // if right not connecting - remove
+            if (matrix[xStart + 1][yStart] != '.' && !connectingRightChars.Contains(matrix[xStart + 1][yStart]))
+            {
+                possibleChars = possibleChars.Where(x => !connectingLeftChars.Contains(x));
+            }
+
+            if (possibleChars.Count() != 1)
+            {
+                return false;
+            }
+
+            matrix[xStart][yStart] = possibleChars.Single();
+
+            // bottom one
+
+            // all chars not connecting top
+            possibleChars = connectors.Where(x => !connectingBottomChars.Contains(x));
+
+            // if left not connecting - remove
+            if (matrix[xEnd - 1][yEnd] != '.' && !connectingLeftChars.Contains(matrix[xEnd - 1][yEnd]))
+            {
+                possibleChars = possibleChars.Where(x => !connectingRightChars.Contains(x));
+            }
+
+            // if bottom not connecting - remove
+            if (matrix[xEnd][yEnd + 1] != '.' && !connectingBottomChars.Contains(matrix[xEnd][yEnd + 1]))
+            {
+                possibleChars = possibleChars.Where(x => !connectingTopChars.Contains(x));
+            }
+
+            // if right not connecting - remove
+            if (matrix[xEnd + 1][yEnd] != '.' && !connectingRightChars.Contains(matrix[xEnd + 1][yEnd]))
+            {
+                possibleChars = possibleChars.Where(x => !connectingLeftChars.Contains(x));
+            }
+
+            if (possibleChars.Count() != 1)
+            {
+                return false;
+            }
+
+            matrix[xEnd][yEnd] = possibleChars.Single();
+
+            return true;
+        }
+
+        private static bool IsVerticalMeetingPoint(int x, int y, char[][] matrix)
+        {
+            if (matrix[x][y] != '.' || matrix[x][y + 1] != '.')
+            {
+                return false;
+            }
+
+            int topConnectingCellsCount = 0;
+            
+            if (connectingLeftChars.Contains(matrix[x - 1][y]))
+            {
+                ++topConnectingCellsCount;
+            }
+
+            if (connectingTopChars.Contains(matrix[x][y - 1]))
+            {
+                ++topConnectingCellsCount;
+            }
+
+            if (connectingRightChars.Contains(matrix[x + 1][y]))
+            {
+                ++topConnectingCellsCount;
+            }
+
+            if (topConnectingCellsCount != 1)
+            {
+                return false;
+            }
+
+            int bottoConnectingCellsCout = 0;
+
+            if (connectingLeftChars.Contains(matrix[x - 1][y + 1]))
+            {
+                ++bottoConnectingCellsCout;
+            }
+
+            if (connectingBottomChars.Contains(matrix[x][y + 2]))
+            {
+                ++bottoConnectingCellsCout;
+            }
+
+            if (connectingRightChars.Contains(matrix[x + 1][y + 1]))
+            {
+                ++bottoConnectingCellsCout;
+            }
+
+            return topConnectingCellsCount == 1 && bottoConnectingCellsCout == 1;
+        }
+
+        private static bool IsHorizontalMeetingPoint(int x, int y, char[][] matrix)
+        {
+            if (matrix[x][y] != '.' || matrix[x + 1][y] != '.')
+            {
+                return false;
+            }
+
+            int leftConnectingCellsCount = 0;
+
+            if (connectingLeftChars.Contains(matrix[x - 1][y]))
+            {
+                ++leftConnectingCellsCount;
+            }
+
+            if (connectingTopChars.Contains(matrix[x][y - 1]))
+            {
+                ++leftConnectingCellsCount;
+            }
+
+            if (connectingBottomChars.Contains(matrix[x][y + 1]))
+            {
+                ++leftConnectingCellsCount;
+            }
+
+            if (leftConnectingCellsCount != 1)
+            {
+                return false;
+            }
+
+            int rightConnectingCellsCout = 0;
+
+            if (connectingTopChars.Contains(matrix[x + 1][y - 1]))
+            {
+                ++rightConnectingCellsCout;
+            }
+
+            if (connectingBottomChars.Contains(matrix[x + 1][y + 1]))
+            {
+                ++rightConnectingCellsCout;
+            }
+
+            if (connectingRightChars.Contains(matrix[x + 2][y]))
+            {
+                ++rightConnectingCellsCout;
+            }
+
+            return leftConnectingCellsCount == 1 && rightConnectingCellsCout == 1;
         }
 
         private static char[][] InitializeReductionMatrix(char[][] matrix)
