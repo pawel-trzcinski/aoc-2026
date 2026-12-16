@@ -146,7 +146,7 @@ LJLJL----J
             var solution = new Day09Solution();
 
             // Act
-            var result = new Day09Solution().Solve(puzzleInput, true);
+            var result = solution.Solve(puzzleInput, true);
 
             // Assert
             return result;
@@ -183,7 +183,7 @@ LJLJL----J
             var solution = new Day09Solution();
 
             // Act
-            var result = new Day09Solution().Solve(puzzleInput, false);
+            var result = solution.Solve(puzzleInput, false);
 
             // Assert
             return result;
@@ -215,7 +215,7 @@ L...#...-.
             var solution = new Day09Solution();
 
             // Act
-            var result = new Day09Solution().Solve(puzzleInput, true);
+            var result = solution.Solve(puzzleInput, true);
 
             // Assert
             return result;

@@ -1,29 +1,20 @@
-﻿
-using aoc_2026;
-using aoc_2026.Day01;
-using aoc_2026.Day02;
-using aoc_2026.Day03;
-using aoc_2026.Day04;
-using aoc_2026.Day05;
-using aoc_2026.Day06;
-using aoc_2026.Day07;
-using aoc_2026.Day08;
-using aoc_2026.Day09;
+﻿using aoc_2026;
 
 try
 {
 
     List<IDaySolution> solutions =
         [
-        new Day01Solution(),
-        new Day02Solution(),
-        new Day03Solution(),
-        new Day04Solution(),
-        new Day05Solution(),
-        new Day06Solution(),
-        new Day07Solution(),
-        new Day08Solution(),
-        new Day09Solution()
+        //aoc_2026.Day01.new Day01Solution(),
+        //aoc_2026.Day02.new Day02Solution(),
+        //aoc_2026.Day03.new Day03Solution(),
+        //aoc_2026.Day04.new Day04Solution(),
+        //aoc_2026.Day05.new Day05Solution(),
+        //aoc_2026.Day06.new Day06Solution(),
+        //aoc_2026.Day07.new Day07Solution(),
+        //aoc_2026.Day08.new Day08Solution(),
+        //aoc_2026.Day09.new Day09Solution(),
+        new aoc_2026.Day10.Day10Solution()
         ];
 
     foreach (IDaySolution solution in solutions)
