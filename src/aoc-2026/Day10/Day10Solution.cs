@@ -72,24 +72,32 @@
             // Connect all nodes
             foreach (MazeNode node in regionNodes)
             {
-                if (neighboursMatrix[node.X - 1, node.Y] != null)
+                var neighbour = neighboursMatrix[node.X - 1, node.Y];
+                if (neighbour != null)
                 {
-                    node.Nodes.Add(neighboursMatrix[node.X - 1, node.Y]);
+                    node.Nodes.Add(neighbour);
+                    node.NodeLeft = neighbour;
                 }
 
-                if (neighboursMatrix[node.X + 1, node.Y] != null)
+                neighbour = neighboursMatrix[node.X + 1, node.Y];
+                if (neighbour != null)
                 {
-                    node.Nodes.Add(neighboursMatrix[node.X + 1, node.Y]);
+                    node.Nodes.Add(neighbour);
+                    node.NodeRight = neighbour;
                 }
 
-                if (neighboursMatrix[node.X, node.Y - 1] != null)
+                neighbour = neighboursMatrix[node.X, node.Y - 1];
+                if (neighbour != null)
                 {
-                    node.Nodes.Add(neighboursMatrix[node.X, node.Y - 1]);
+                    node.Nodes.Add(neighbour);
+                    node.NodeUp = neighbour;
                 }
 
-                if (neighboursMatrix[node.X, node.Y + 1] != null)
+                neighbour = neighboursMatrix[node.X, node.Y + 1];
+                if (neighbour != null)
                 {
-                    node.Nodes.Add(neighboursMatrix[node.X, node.Y + 1]);
+                    node.Nodes.Add(neighbour);
+                    node.NodeDown = neighbour;
                 }
             }
 

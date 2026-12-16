@@ -43,7 +43,7 @@ namespace aoc_2026_tests.Day10
 #.#.#S#....S#...#S#....S#....S#...#S#...#S#....S#....S#....S#...#S#....S#
 #########################################################################
 ", ExpectedResult = 11*8 + 12)]
-        public int CheckShortestPathsInRegion(string region)
+        public long CheckShortestPathsInRegion(string region)
         {
             // Arrange
             var solution = new Day10Solution();
@@ -82,7 +82,7 @@ namespace aoc_2026_tests.Day10
 #.#....S#.....#S#...#..S#
 #########################
 ", ExpectedResult = 48384)]
-        public int CheckAlgorithm(string region)
+        public long CheckAlgorithm(string region)
         {
             // Arrange
             var solution = new Day10Solution();
