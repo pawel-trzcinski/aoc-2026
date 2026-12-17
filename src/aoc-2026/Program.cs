@@ -5,16 +5,17 @@ try
 
     List<IDaySolution> solutions =
         [
-        //aoc_2026.Day01.new Day01Solution(),
-        //aoc_2026.Day02.new Day02Solution(),
-        //aoc_2026.Day03.new Day03Solution(),
-        //aoc_2026.Day04.new Day04Solution(),
-        //aoc_2026.Day05.new Day05Solution(),
-        //aoc_2026.Day06.new Day06Solution(),
-        //aoc_2026.Day07.new Day07Solution(),
-        //aoc_2026.Day08.new Day08Solution(),
-        //aoc_2026.Day09.new Day09Solution(),
-        new aoc_2026.Day10.Day10Solution()
+        //new aoc_2026.Day01.Day01Solution(),
+        //new aoc_2026.Day02.Day02Solution(),
+        //new aoc_2026.Day03.Day03Solution(),
+        //new aoc_2026.Day04.Day04Solution(),
+        //new aoc_2026.Day05.Day05Solution(),
+        //new aoc_2026.Day06.Day06Solution(),
+        //new aoc_2026.Day07.Day07Solution(),
+        //new aoc_2026.Day08.Day08Solution(),
+        //new aoc_2026.Day09.Day09Solution(),
+        //new aoc_2026.Day10.Day10Solution(),
+        new aoc_2026.Day11.Day11Solution()
         ];
 
     foreach (IDaySolution solution in solutions)
