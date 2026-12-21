@@ -35,6 +35,12 @@
             return result;
         }
 
+        public Task SolveAsync()
+        {
+            Solve();
+            return Task.CompletedTask;
+        }
+
         public void Solve()
         {
             var result = SolvePart1(PuzzleInput.Input);

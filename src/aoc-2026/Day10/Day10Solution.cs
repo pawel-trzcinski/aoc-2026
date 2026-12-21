@@ -7,6 +7,12 @@
         private string puzzleInput = String.Empty;
         private List<string> regions = new List<string>();
 
+        public Task SolveAsync()
+        {
+            Solve();
+            return Task.CompletedTask;
+        }
+
         public void Solve()
         {
             var result = Solve(PuzzleInput.Input);

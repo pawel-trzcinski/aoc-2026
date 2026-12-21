@@ -6,6 +6,12 @@ namespace aoc_2026.Day05
     {
         public string Name => nameof(Day05);
 
+        public Task SolveAsync()
+        {
+            Solve();
+            return Task.CompletedTask;
+        }
+
         public void Solve()
         {
             var result = SolveCombinatorics(PuzzleInput.Input);

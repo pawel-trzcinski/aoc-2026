@@ -21,7 +21,7 @@ try
     foreach (IDaySolution solution in solutions)
     {
         Console.WriteLine($"============ {solution.Name} ============");
-        solution.Solve();
+        await solution.SolveAsync();
     }
 }
 catch (Exception ex)

@@ -28,6 +28,12 @@ namespace aoc_2026.Day09
 
         public string Name => nameof(Day09);
 
+        public Task SolveAsync()
+        {
+            Solve();
+            return Task.CompletedTask;
+        }
+
         public void Solve()
         {
             var result = Solve(PuzzleInput.Input, true);

@@ -10,6 +10,12 @@ namespace aoc_2026.Day04
 
         private static readonly char[] PossibleColors = "roygbv".ToArray();
 
+        public Task SolveAsync()
+        {
+            Solve();
+            return Task.CompletedTask;
+        }
+
         public void Solve()
         {
             var result = Solve(PuzzleInput.Input, false);

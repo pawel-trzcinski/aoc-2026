@@ -4,5 +4,6 @@
     {
         string Name { get; }
         void Solve();
+        Task SolveAsync();
     }
 }

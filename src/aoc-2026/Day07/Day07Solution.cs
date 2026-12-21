@@ -8,6 +8,12 @@ namespace aoc_2026.Day07
     {
         public string Name => nameof(Day07);
 
+        public Task SolveAsync()
+        {
+            Solve();
+            return Task.CompletedTask;
+        }
+
         public void Solve()
         {
             var resultShovel = Solve(PuzzleInput.Input, "SHOVEL");

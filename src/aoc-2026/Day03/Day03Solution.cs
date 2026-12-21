@@ -4,6 +4,12 @@
     {
         public string Name => nameof(Day03);
 
+        public Task SolveAsync()
+        {
+            Solve();
+            return Task.CompletedTask;
+        }
+
         public void Solve()
         {
             var resultNotRotated = Solve(PuzzleInput.Input, false);
