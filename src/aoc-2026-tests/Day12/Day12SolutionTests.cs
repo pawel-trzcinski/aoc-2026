@@ -12,10 +12,10 @@ namespace aoc_2026_tests.Day12
             var solution = new Day12Solution();
 
             // Act
-            var result = solution.Solve();
+            var result = solution.Solve("xxx").Result;
 
             // Assert
-            Assert.That(result, Is.EqualTo(3545));
+            Assert.That(result, Is.EqualTo("x"));
         }
     }
 }

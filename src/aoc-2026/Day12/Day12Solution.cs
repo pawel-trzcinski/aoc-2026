@@ -21,7 +21,7 @@ namespace aoc_2026.Day12
             Console.WriteLine($"result: locationId {result} for item number 2026");
         }
 
-        private async Task<string> Solve(string puzzleInput)
+        public async Task<string> Solve(string puzzleInput)
         {
             // TODO
 
