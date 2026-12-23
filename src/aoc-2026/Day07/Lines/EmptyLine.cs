@@ -1,10 +1,16 @@
 ﻿namespace aoc_2026.Day07.Lines
 {
-    public class EmptyLine
+    public class EmptyLine : ConnectingLine
     {
-        public string A { get; set; } = string.Empty;
-        public int X { get; set; }
-        public int Y { get; set; }
+        public override void FillConnections()
+        {
+            this.Connections.Clear();
+        }
+
+        public override void Solve(Dictionary<string, ConnectingLine> allLines)
+        {
+            throw new NotImplementedException();
+        }
 
         public override string ToString()
         {

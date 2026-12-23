@@ -2,6 +2,10 @@
 {
     public static class PuzzleInput
     {
+        public const string Input2 = @"
+
+";
+
         public const string Input = @"
 SCVD is -420,+229 from SNV
 DQG is between GRH and BQ

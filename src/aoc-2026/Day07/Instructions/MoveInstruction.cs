@@ -58,5 +58,25 @@ namespace aoc_2026.Day07.Instructions
             Node start = dependencies[0];
             return (start.X - XShift, start.Y - YShift);
         }
+
+        public override string ToString()
+        {
+            return $"{ParentNode} is {XShift},{YShift} from {DependsOn.Single()}";
+        }
+
+        public string ToString(Dictionary<string, Node> nodes)
+        {
+            return $"{ParentNode} is {XShift},{YShift} from {DependsOn.Single()}{GetSolvedSign(DependsOn.Single(), nodes)}";
+        }
+
+        private static string GetSolvedSign(string node, Dictionary<string, Node> nodes)
+        {
+            if (!nodes.ContainsKey(node))
+            {
+                return "";
+            }
+
+            return nodes[node].IsSolved ? "+" : "";
+        }
     }
 }

@@ -35,5 +35,15 @@ namespace aoc_2026.Day07.Instructions
         {
             return (x, y);
         }
+
+        public override string ToString()
+        {
+            return $"{ParentNode} is at {x},{y}";
+        }
+
+        public string ToString(Dictionary<string, Node> nodes)
+        {
+            return ToString();
+        }
     }
 }

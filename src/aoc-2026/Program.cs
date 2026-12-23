@@ -2,7 +2,6 @@
 
 try
 {
-
     List<IDaySolution> solutions =
         [
         //new aoc_2026.Day01.Day01Solution(),

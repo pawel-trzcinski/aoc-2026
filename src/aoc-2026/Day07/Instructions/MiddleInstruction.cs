@@ -44,5 +44,25 @@ namespace aoc_2026.Day07.Instructions
         {
             throw new NotSupportedException();
         }
+
+        public override string ToString()
+        {
+            return $"{ParentNode} is between {DependsOn.First()} and {DependsOn.Last()}";
+        }
+
+        public string ToString(Dictionary<string, Node> nodes)
+        {
+            return $"{ParentNode} is between {DependsOn.First()}{GetSolvedSign(DependsOn.First(), nodes)} and {DependsOn.Last()}{GetSolvedSign(DependsOn.Last(), nodes)}";
+        }
+
+        private static string GetSolvedSign(string node, Dictionary<string, Node> nodes)
+        {
+            if (!nodes.ContainsKey(node))
+            {
+                return "";
+            }
+
+            return nodes[node].IsSolved ? "+" : "";
+        }
     }
 }

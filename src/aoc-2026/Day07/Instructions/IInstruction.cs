@@ -8,5 +8,7 @@
         public bool IsSolved { get; }
         (int x, int y) Solve(Node node, IReadOnlyList<Node> dependencies);
         (int x, int y) SolveReverted(Node node, IReadOnlyList<Node> dependencies);
+
+        public string ToString(Dictionary<string, Node> nodes);
     }
 }
